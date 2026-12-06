@@ -2,17 +2,17 @@
 <html lang="az">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Khagan Groups | PUBG Mobile İcması</title>
 <style>
 :root{--k:#0A0A0C;--k2:#121215;--g1:#1E1E24;--g2:#2A2A32;--gt:#9A9AA6;--y:#FACC15;--y2:#EAB308;--t:#F4F4F6}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--k);color:var(--t);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;overflow-x:hidden;user-select:none;-webkit-user-select:none}
+html{scroll-behavior:smooth;overflow-x:hidden;width:100%;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-y}
+body{background:var(--k);color:var(--t);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;overflow-x:hidden;overflow-x:clip;width:100%;max-width:100%;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 input,select,button{user-select:text;-webkit-user-select:text;font-family:inherit}
 button{user-select:none}
 #fx{position:fixed;inset:0;z-index:0;pointer-events:none}
-.glow{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.13),transparent 70%);top:-160px;right:-160px;z-index:0;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.glow{position:fixed;width:min(520px,100vw);height:min(520px,100vw);border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.13),transparent 70%);top:-120px;right:-80px;max-width:100vw;z-index:0;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(-90px,120px)}}
 main,nav,footer{position:relative;z-index:1}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
@@ -62,7 +62,7 @@ section{padding:80px 0}
 .full{grid-column:1/-1}
 .f label{display:block;font-size:.85rem;color:var(--gt);margin-bottom:6px;font-weight:600}
 .f label em{color:var(--y);font-style:normal}
-.f input,.f select{width:100%;background:var(--k2);border:1px solid var(--g2);color:var(--t);padding:13px 14px;border-radius:10px;font-size:.98rem;outline:none;transition:.25s}
+.f input,.f select{width:100%;background:var(--k2);border:1px solid var(--g2);color:var(--t);padding:13px 14px;border-radius:10px;font-size:16px;outline:none;transition:.25s}
 .f input:focus,.f select:focus{border-color:var(--y);box-shadow:0 0 0 3px rgba(250,204,21,.15)}
 .f select option{background:var(--k2)}
 .f.bad input,.f.bad select{border-color:#ef4444}
@@ -120,6 +120,30 @@ section{padding:80px 0}
 .ra .btn{flex:1;min-width:140px;text-align:center}
 .btn.gh{background:transparent;color:var(--t);border:1px solid var(--g2)}
 .btn.gh:hover{border-color:var(--y);box-shadow:0 0 20px rgba(250,204,21,.25)}
+/* Mobil və planşet uyğunluğu */
+img,svg,canvas,video{max-width:100%}
+h1,h2,h3,p,.er,.alert,.opt,.rs li{overflow-wrap:anywhere}
+.grid>*,.clans>*,.roles>*{min-width:0}
+@media(max-width:900px){.fm{max-width:100%}.wrap{padding:0 18px}}
+@media(max-width:480px){
+  .wrap{padding:0 14px}
+  .nb{height:60px;gap:8px}
+  .logo{font-size:.88rem;letter-spacing:1px}
+  .btn.sm{padding:8px 12px;font-size:.78rem}
+  .hero{padding:90px 0 50px}
+  .hero p{font-size:1rem}
+  h1{font-size:clamp(1.8rem,9vw,2.4rem)}
+  .stats{gap:10px}
+  .stat{min-width:0;flex:1 1 90px;padding:12px 8px}
+  .stat strong{font-size:1.35rem}
+  section{padding:56px 0}
+  .fm{padding:18px 12px}
+  .clans{grid-template-columns:1fr 1fr}
+  .roles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mb{padding:26px 16px}
+  .rb{padding:22px 14px 16px}
+}
+@media(max-width:340px){.logo{font-size:.78rem;letter-spacing:.5px}.btn.sm{padding:7px 9px;font-size:.72rem}.clans{grid-template-columns:1fr}}
 footer{border-top:1px solid rgba(250,204,21,.14);padding:34px 0;text-align:center;color:var(--gt);font-size:.9rem;background:rgba(10,10,12,.7)}
 footer b{color:var(--y)}
 :focus-visible{outline:2px solid var(--y);outline-offset:2px}
@@ -394,6 +418,12 @@ $("#raccept").addEventListener("click",()=>{$("#kabul").checked=true;check("kabu
 rm.addEventListener("click",e=>{if(e.target.id==="rmodal")rm.classList.remove("show")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")rm.classList.remove("show")});
 
+
+/* Yaxınlaşdırma və uzaqlaşdırmanın bağlanması */
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["+","-","=","_","0"].includes(e.key))e.preventDefault()});
 </script>
 </body>
 </html>
