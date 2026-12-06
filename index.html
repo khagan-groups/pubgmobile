@@ -9,7 +9,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:hidden;width:100%;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-y}
 body{background:var(--k);color:var(--t);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;overflow-x:hidden;overflow-x:clip;width:100%;max-width:100%;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-input,select,button{user-select:text;-webkit-user-select:text;font-family:inherit}
+input,select,textarea,button{user-select:text;-webkit-user-select:text;font-family:inherit}
 button{user-select:none}
 #fx{position:fixed;inset:0;z-index:0;pointer-events:none}
 .glow{position:fixed;width:min(520px,100vw);height:min(520px,100vw);border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.13),transparent 70%);top:-120px;right:-80px;max-width:100vw;z-index:0;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
@@ -128,6 +128,18 @@ section{padding:80px 0}
 ::-webkit-scrollbar-thumb:active{background:#EAB308}
 ::-webkit-scrollbar-corner{background:#0A0A0C}
 @supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:#EAB308 #0A0A0C}}
+/* Yeni sahələr */
+.f textarea{width:100%;background:var(--k2);border:1px solid var(--g2);color:var(--t);padding:13px 14px;border-radius:10px;font-size:16px;outline:none;transition:.25s;resize:vertical;min-height:110px;max-height:260px;line-height:1.5}
+.f textarea:focus{border-color:var(--y);box-shadow:0 0 0 3px rgba(250,204,21,.15)}
+.f textarea::placeholder,.f input::placeholder{color:#6b6b76}
+.f label .op{color:var(--gt);font-weight:400;font-size:.8rem}
+.cnt{text-align:right;font-size:.78rem;color:var(--gt);margin-top:4px}
+.agree.lock{opacity:.6}
+.agree.lock .box{border-style:dashed}
+.ks{font-size:.8rem;color:var(--gt);margin:6px 0 0 34px}
+.rh{font-size:.82rem;color:var(--y);margin-top:12px;text-align:center}
+.btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none;transform:none}
+.btn[disabled]::after{display:none}
 /* Mobil və planşet uyğunluğu */
 img,svg,canvas,video{max-width:100%}
 h1,h2,h3,p,.er,.alert,.opt,.rs li{overflow-wrap:anywhere}
@@ -222,6 +234,8 @@ const WORKER_URL = "https://khagangroups.khagan-groups.workers.dev";
           <div class="f" data-f="pid"><label for="pid">PUBG Mobile ID <em>*</em></label><input id="pid" type="text" inputmode="numeric" placeholder="Məsələn: 5123456789" maxlength="15"><div class="er">ID yalnız rəqəmlərdən ibarət olmalı və 5-15 rəqəm uzunluğunda olmalıdır.</div></div>
           <div class="f" data-f="tel"><label for="tel">Telefon nömrəsi <em>*</em></label><input id="tel" type="tel" inputmode="tel" placeholder="+994 XX XXX XX XX" maxlength="17"><div class="er">Nömrəni +994 XX XXX XX XX formatında daxil edin.</div></div>
           <div class="f" data-f="mail"><label for="mail">Gmail ünvanı <em>*</em></label><input id="mail" type="email" placeholder="ad@gmail.com" maxlength="60"><div class="er">Keçərli Gmail ünvanı daxil edin (nümunə: ad@gmail.com).</div></div>
+          <div class="f" data-f="cihaz"><label for="cihaz">Cihaz <em>*</em></label><input id="cihaz" type="text" placeholder="Məsələn: iPhone 13" maxlength="60"><div class="er">Cihazın adını düzgün daxil edin (2-60 simvol, yalnız hərf, rəqəm və əsas işarələr).</div></div>
+          <div class="f" data-f="fps"><label for="fps">FPS <em>*</em></label><select id="fps"><option value="" selected disabled>FPS seçin</option><option value="30">30 FPS</option><option value="40">40 FPS</option><option value="60">60 FPS</option><option value="90">90 FPS</option><option value="120">120 FPS</option><option value="Bilmirəm">Bilmirəm</option></select><div class="er">Zəhmət olmasa, FPS dəyərini seçin.</div></div>
 
           <div class="f full" data-f="klan"><label>Qatılmaq istədiyiniz klan <em>*</em></label>
             <div class="clans">
@@ -245,11 +259,14 @@ const WORKER_URL = "https://khagangroups.khagan-groups.workers.dev";
             </div>
             <div class="er">Zəhmət olmasa, oyunçu rolunu seçin.</div>
           </div>
+
+          <div class="f full" data-f="qeyd"><label for="qeyd">Əlavə qeyd <span class="op">(məcburi deyil)</span></label><textarea id="qeyd" rows="4" maxlength="500" placeholder="Özünüz, təcrübəniz və ya demək istədiyiniz hər hansı bir şeyi buraya yaza bilərsiniz..."></textarea><div class="cnt"><span id="qc">0</span>/500</div></div>
         </div>
         <button type="submit" class="btn sub" id="sub"><span class="sp"></span><span id="subt">Müraciəti Göndər</span></button>
         <div class="f kb" data-f="kabul">
-          <label class="agree"><input type="checkbox" id="kabul"><span class="box"></span><span>Bütün <button type="button" class="rl" id="ropen">qaydaları və tələbləri</button> qəbul edirəm.</span></label>
-          <div class="er">Müraciət göndərmək üçün qaydaları və tələbləri qəbul etməlisiniz.</div>
+          <label class="agree lock"><input type="checkbox" id="kabul"><span class="box"></span><span>Bütün <button type="button" class="rl" id="ropen">qaydaları və tələbləri</button> qəbul edirəm.</span></label>
+          <div class="ks" id="rhint">Tick qoymaq üçün əvvəlcə sarı yazıya basıb qaydaları axıra qədər oxuyun.</div>
+          <div class="er">Müraciət göndərmək üçün qaydaları və tələbləri oxuyub qəbul etməlisiniz.</div>
         </div>
         <div class="alert" id="alert" role="alert"></div>
       </form>
@@ -280,6 +297,7 @@ const WORKER_URL = "https://khagangroups.khagan-groups.workers.dev";
         <li>Təhqir, söyüş, təzyiq və ayrı-seçkilik qəti qadağandır.</li>
         <li>Oyunda hiylə (cheat), haker proqramları və qadağan olunmuş üçüncü tərəf proqramlarından istifadə qadağandır.</li>
         <li>Məşqlərə və oyunlara vaxtında qatılmaq, icmada aktiv olmaq gözlənilir.</li>
+        <li>Oyun və ya VS zamanı idarə heyətinin icazəsi olmadan ekran qeydi (ekran videosu və ya səs yazısı) almaq qadağandır.</li>
       </ul>
       <h4>Müraciətin baxılması</h4>
       <ul>
@@ -292,9 +310,10 @@ const WORKER_URL = "https://khagangroups.khagan-groups.workers.dev";
         <li>Göndərdiyiniz məlumatlar yalnız qəbul prosesi üçün istifadə olunur və üçüncü şəxslərə verilmir.</li>
       </ul>
     </div>
+    <p class="rh" id="rh">Davam etmək üçün qaydaları axıra qədər sürüşdürərək oxuyun.</p>
     <div class="ra">
       <button class="btn gh" id="rclose" type="button">Bağla</button>
-      <button class="btn" id="raccept" type="button">Qəbul edirəm</button>
+      <button class="btn" id="raccept" type="button" disabled>Qəbul edirəm</button>
     </div>
   </div>
 </div>
@@ -312,6 +331,7 @@ const WORKER_URL = "https://khagangroups.khagan-groups.workers.dev";
 /* ---------- Köməkçi ---------- */
 const $=s=>document.querySelector(s);
 $("#il").textContent=new Date().getFullYear();
+let rulesRead=false;
 
 /* ---------- Scroll animasiyaları ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.12});
@@ -341,7 +361,9 @@ const rules={
   mail:v=>/^[A-Za-z0-9._%+-]{6,30}@gmail\.com$/i.test(v.trim()),
   klan:()=>!!document.querySelector('input[name="klan"]:checked'),
   rol:()=>!!document.querySelector('input[name="rol"]:checked'),
-  kabul:()=>$("#kabul").checked
+  cihaz:v=>/^[\p{L}\p{N} .,+\-_\/()']{2,60}$/u.test(v.trim()),
+  fps:v=>["30","40","60","90","120","Bilmirəm"].includes(v),
+  kabul:()=>$("#kabul").checked&&rulesRead
 };
 function val(k){const el=document.getElementById(k);return el?el.value:""}
 function check(k){const ok=rules[k](val(k));document.querySelector('[data-f="'+k+'"]').classList.toggle("bad",!ok);return ok}
@@ -362,13 +384,16 @@ $("#tel").addEventListener("input",e=>{
 });
 $("#tel").addEventListener("focus",e=>{if(!e.target.value)e.target.value="+994 "});
 $("#tel").addEventListener("blur",e=>{if(e.target.value.trim()==="+994")e.target.value=""});
-["ad","soyad","yas","pid","tel","mail"].forEach(k=>{
+["ad","soyad","yas","pid","tel","mail","cihaz"].forEach(k=>{
   const el=document.getElementById(k);
   el.addEventListener("blur",()=>check(k));
   el.addEventListener("input",()=>{if(el.closest(".f").classList.contains("bad"))check(k)});
 });
 document.querySelectorAll('input[name="klan"]').forEach(r=>r.addEventListener("change",()=>check("klan")));
 document.querySelectorAll('input[name="rol"]').forEach(r=>r.addEventListener("change",()=>check("rol")));
+$("#fps").addEventListener("change",()=>check("fps"));
+$("#qeyd").addEventListener("input",e=>{$("#qc").textContent=e.target.value.length});
+$("#form").addEventListener("reset",()=>setTimeout(()=>{$("#qc").textContent="0"},0));
 
 /* ---------- Göndərmə ---------- */
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -392,7 +417,8 @@ $("#form").addEventListener("submit",async e=>{
   const d={
     ad:val("ad").trim(),soyad:val("soyad").trim(),yas:val("yas"),pid:val("pid"),tel:val("tel"),mail:val("mail").trim(),
     klan:document.querySelector('input[name="klan"]:checked').value,
-    rol:document.querySelector('input[name="rol"]:checked').value
+    rol:document.querySelector('input[name="rol"]:checked').value,
+    cihaz:val("cihaz").trim(),fps:val("fps"),qeyd:val("qeyd").trim()
   };
   setLoad(true);
   try{
@@ -421,14 +447,31 @@ $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")$("#modal").cl
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#modal").classList.remove("show")});
 
 /* ---------- Qaydalar və tələblər ---------- */
+const rm=$("#rmodal"),rsBox=document.querySelector(".rs"),racc=$("#raccept"),ag=document.querySelector(".agree");
+function unlockRules(){
+  if(rulesRead)return;
+  rulesRead=true;
+  racc.disabled=false;
+  $("#rh").textContent="Qaydaları oxudunuz. İndi qəbul edə bilərsiniz.";
+  ag.classList.remove("lock");
+  $("#rhint").style.display="none";
+}
+function checkEnd(){
+  if(!rm.classList.contains("show"))return;
+  if(rsBox.scrollTop+rsBox.clientHeight>=rsBox.scrollHeight-8)unlockRules();
+}
+function openRules(){rm.classList.add("show");requestAnimationFrame(checkEnd)}
+rsBox.addEventListener("scroll",checkEnd);
+$("#ropen").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();openRules()});
+ag.addEventListener("click",e=>{
+  if(e.target.closest("#ropen"))return;
+  if(!rulesRead){e.preventDefault();openRules()}
+});
 $("#kabul").addEventListener("change",()=>check("kabul"));
-const rm=$("#rmodal");
-$("#ropen").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();rm.classList.add("show")});
 $("#rclose").addEventListener("click",()=>rm.classList.remove("show"));
-$("#raccept").addEventListener("click",()=>{$("#kabul").checked=true;check("kabul");rm.classList.remove("show")});
+racc.addEventListener("click",()=>{if(!rulesRead)return;$("#kabul").checked=true;check("kabul");rm.classList.remove("show")});
 rm.addEventListener("click",e=>{if(e.target.id==="rmodal")rm.classList.remove("show")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")rm.classList.remove("show")});
-
 
 /* Yaxınlaşdırma və uzaqlaşdırmanın bağlanması */
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
