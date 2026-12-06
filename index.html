@@ -120,6 +120,14 @@ section{padding:80px 0}
 .ra .btn{flex:1;min-width:140px;text-align:center}
 .btn.gh{background:transparent;color:var(--t);border:1px solid var(--g2)}
 .btn.gh:hover{border-color:var(--y);box-shadow:0 0 20px rgba(250,204,21,.25)}
+/* Sürüşdürmə zolağı */
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:#0A0A0C;border-left:1px solid rgba(250,204,21,.12)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#FACC15,#EAB308);border-radius:10px;border:3px solid #0A0A0C}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#fde047,#FACC15)}
+::-webkit-scrollbar-thumb:active{background:#EAB308}
+::-webkit-scrollbar-corner{background:#0A0A0C}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:#EAB308 #0A0A0C}}
 /* Mobil və planşet uyğunluğu */
 img,svg,canvas,video{max-width:100%}
 h1,h2,h3,p,.er,.alert,.opt,.rs li{overflow-wrap:anywhere}
