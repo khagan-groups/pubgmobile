@@ -95,6 +95,31 @@ section{padding:80px 0}
 .ck{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;border:3px solid var(--y);display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:var(--y);box-shadow:0 0 34px rgba(250,204,21,.45)}
 .mb h3{font-size:1.5rem;margin-bottom:8px}
 .mb p{color:var(--gt);margin-bottom:22px}
+/* Qaydalar təsdiqi */
+.agree,.f label.agree{display:flex;align-items:flex-start;gap:12px;font-size:.93rem;font-weight:400;margin-bottom:0;color:var(--gt);cursor:pointer;position:relative}
+.agree input{position:absolute;opacity:0;width:22px;height:22px;margin:0;cursor:pointer}
+.agree .box{width:22px;height:22px;flex:none;border:1px solid var(--g2);border-radius:6px;background:var(--k2);display:flex;align-items:center;justify-content:center;transition:.25s;margin-top:1px}
+.agree .box::after{content:"✓";color:#111;font-weight:900;font-size:.95rem;opacity:0;transform:scale(.4);transition:.2s}
+.agree:hover .box{border-color:rgba(250,204,21,.6);box-shadow:0 0 14px rgba(250,204,21,.25)}
+.agree input:checked+.box{background:var(--y);border-color:var(--y);box-shadow:0 0 18px rgba(250,204,21,.45)}
+.agree input:checked+.box::after{opacity:1;transform:none}
+.agree input:focus-visible+.box{outline:2px solid var(--y);outline-offset:2px}
+.f.bad .agree .box{border-color:#ef4444}
+.rl{background:none;border:0;padding:0;font:inherit;color:var(--y);text-decoration:underline;text-underline-offset:3px;cursor:pointer;transition:.2s}
+.rl:hover{color:#fff3a8;text-shadow:0 0 12px rgba(250,204,21,.6)}
+.kb{margin-top:16px}
+.rb{max-width:580px;max-height:86vh;display:flex;flex-direction:column;padding:28px 24px 22px;text-align:left}
+.rb h3{font-size:1.4rem;margin-bottom:4px;color:var(--y)}
+.rb .sb{color:var(--gt);font-size:.88rem;margin-bottom:14px}
+.rs{overflow-y:auto;padding-right:8px;flex:1;min-height:0}
+.rs h4{margin:14px 0 6px;font-size:1rem}
+.rs ul{margin-left:20px;color:var(--gt);font-size:.93rem}
+.rs li{margin-bottom:5px}
+.rs::-webkit-scrollbar{width:6px}.rs::-webkit-scrollbar-thumb{background:var(--g2);border-radius:6px}
+.ra{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.ra .btn{flex:1;min-width:140px;text-align:center}
+.btn.gh{background:transparent;color:var(--t);border:1px solid var(--g2)}
+.btn.gh:hover{border-color:var(--y);box-shadow:0 0 20px rgba(250,204,21,.25)}
 footer{border-top:1px solid rgba(250,204,21,.14);padding:34px 0;text-align:center;color:var(--gt);font-size:.9rem;background:rgba(10,10,12,.7)}
 footer b{color:var(--y)}
 :focus-visible{outline:2px solid var(--y);outline-offset:2px}
@@ -188,6 +213,10 @@ const WORKER_URL = "https://khagangroups.khagan-groups.workers.dev";
           </div>
         </div>
         <button type="submit" class="btn sub" id="sub"><span class="sp"></span><span id="subt">Müraciəti Göndər</span></button>
+        <div class="f kb" data-f="kabul">
+          <label class="agree"><input type="checkbox" id="kabul"><span class="box"></span><span>Bütün <button type="button" class="rl" id="ropen">qaydaları və tələbləri</button> qəbul edirəm.</span></label>
+          <div class="er">Müraciət göndərmək üçün qaydaları və tələbləri qəbul etməlisiniz.</div>
+        </div>
         <div class="alert" id="alert" role="alert"></div>
       </form>
     </div>
@@ -197,6 +226,43 @@ const WORKER_URL = "https://khagangroups.khagan-groups.workers.dev";
 <footer>
   <div class="wrap"><p><b>Khagan Groups</b> — Azərbaycan PUBG Mobile icması</p><p>© <span id="il"></span> Bütün hüquqlar qorunur. Hazırlayan: Khagan Groups idarə heyəti.</p></div>
 </footer>
+
+<div class="md" id="rmodal">
+  <div class="card mb rb" role="dialog" aria-labelledby="rt">
+    <h3 id="rt">Qaydalar və Tələblər</h3>
+    <p class="sb">Müraciət göndərməzdən əvvəl diqqətlə oxuyun.</p>
+    <div class="rs">
+      <h4>Ümumi tələblər</h4>
+      <ul>
+        <li>Müraciət edənin yaşı 12-dən az olmamalıdır.</li>
+        <li>Formada göstərilən bütün məlumatlar (ad, soyad, yaş, PUBG Mobile ID, telefon, Gmail) düzgün və həqiqi olmalıdır.</li>
+        <li>Yalnız bir müraciət göndərilməlidir. Təkrarlanan müraciətlər nəzərə alınmaya bilər.</li>
+        <li>Seçilən klan və oyunçu rolu idarə heyəti tərəfindən komandanın ehtiyacına görə dəyişdirilə bilər.</li>
+      </ul>
+      <h4>Davranış qaydaları</h4>
+      <ul>
+        <li>Komanda üzvlərinə və rəqiblərə qarşı hörmətli və ədalətli davranmaq məcburidir.</li>
+        <li>Təhqir, söyüş, təzyiq və ayrı-seçkilik qəti qadağandır.</li>
+        <li>Oyunda hiylə (cheat), haker proqramları və qadağan olunmuş üçüncü tərəf proqramlarından istifadə qadağandır.</li>
+        <li>Məşqlərə və oyunlara vaxtında qatılmaq, icmada aktiv olmaq gözlənilir.</li>
+      </ul>
+      <h4>Müraciətin baxılması</h4>
+      <ul>
+        <li>Müraciətlər idarə heyəti tərəfindən nəzərdən keçirilir və qəbul qərarı idarə heyətinə məxsusdur.</li>
+        <li>Nəticə barədə sizinlə telefon və ya Gmail vasitəsilə əlaqə saxlanılacaq.</li>
+        <li>Qaydaların pozulması icmadan çıxarılma ilə nəticələnə bilər.</li>
+      </ul>
+      <h4>Şəxsi məlumatlar</h4>
+      <ul>
+        <li>Göndərdiyiniz məlumatlar yalnız qəbul prosesi üçün istifadə olunur və üçüncü şəxslərə verilmir.</li>
+      </ul>
+    </div>
+    <div class="ra">
+      <button class="btn gh" id="rclose" type="button">Bağla</button>
+      <button class="btn" id="raccept" type="button">Qəbul edirəm</button>
+    </div>
+  </div>
+</div>
 
 <div class="md" id="modal">
   <div class="card mb">
@@ -239,7 +305,8 @@ const rules={
   tel:v=>/^\+994 (10|50|51|55|60|70|77|99|12|18|20|21|22|23|24|25) \d{3} \d{2} \d{2}$/.test(v)||/^\+994 \d{2} \d{3} \d{2} \d{2}$/.test(v),
   mail:v=>/^[A-Za-z0-9._%+-]{6,30}@gmail\.com$/i.test(v.trim()),
   klan:()=>!!document.querySelector('input[name="klan"]:checked'),
-  rol:()=>!!document.querySelector('input[name="rol"]:checked')
+  rol:()=>!!document.querySelector('input[name="rol"]:checked'),
+  kabul:()=>$("#kabul").checked
 };
 function val(k){const el=document.getElementById(k);return el?el.value:""}
 function check(k){const ok=rules[k](val(k));document.querySelector('[data-f="'+k+'"]').classList.toggle("bad",!ok);return ok}
@@ -317,6 +384,16 @@ $("#form").addEventListener("submit",async e=>{
 $("#mclose").addEventListener("click",()=>$("#modal").classList.remove("show"));
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")$("#modal").classList.remove("show")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#modal").classList.remove("show")});
+
+/* ---------- Qaydalar və tələblər ---------- */
+$("#kabul").addEventListener("change",()=>check("kabul"));
+const rm=$("#rmodal");
+$("#ropen").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();rm.classList.add("show")});
+$("#rclose").addEventListener("click",()=>rm.classList.remove("show"));
+$("#raccept").addEventListener("click",()=>{$("#kabul").checked=true;check("kabul");rm.classList.remove("show")});
+rm.addEventListener("click",e=>{if(e.target.id==="rmodal")rm.classList.remove("show")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")rm.classList.remove("show")});
+
 </script>
 </body>
 </html>
