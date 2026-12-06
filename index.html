@@ -140,6 +140,17 @@ section{padding:80px 0}
 .rh{font-size:.82rem;color:var(--y);margin-top:12px;text-align:center}
 .btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none;transform:none}
 .btn[disabled]::after{display:none}
+/* Qaydaların nömrələnməsi */
+.rs{counter-reset:sec}
+.rs h4{counter-increment:sec;display:flex;gap:8px}
+.rs h4::before{content:counter(sec) ".";color:var(--y);font-weight:900}
+.rs ul{list-style:none;margin-left:0;counter-reset:it}
+.rs li{counter-increment:it;position:relative;padding-left:2.7em}
+.rs li::before{content:counter(sec) "." counter(it);color:var(--y);font-weight:700;position:absolute;left:0;top:0}
+/* Xəbərdarlıq pəncərəsi */
+.ck.w{font-weight:900;font-size:2.6rem}
+#wmodal .mb h3{color:var(--y)}
+#wmodal .ra{margin-top:6px}
 /* Mobil və planşet uyğunluğu */
 img,svg,canvas,video{max-width:100%}
 h1,h2,h3,p,.er,.alert,.opt,.rs li{overflow-wrap:anywhere}
@@ -318,6 +329,18 @@ const WORKER_URL = "https://khagangroups.khagan-groups.workers.dev";
   </div>
 </div>
 
+<div class="md" id="wmodal">
+  <div class="card mb" role="alertdialog" aria-labelledby="wt">
+    <div class="ck w">!</div>
+    <h3 id="wt">Diqqət!</h3>
+    <p>“Oldu” düyməsinə basmaqla Khagan Groups-un bütün qayda və tələblərini qəbul etmiş olursunuz. Qaydalar sonradan pozulduqda edilən etirazlara heç bir güzəşt göstərilməyəcək.</p>
+    <div class="ra">
+      <button class="btn gh" id="wback" type="button">Geri qayıt</button>
+      <button class="btn" id="wok" type="button">Oldu</button>
+    </div>
+  </div>
+</div>
+
 <div class="md" id="modal">
   <div class="card mb">
     <div class="ck">✓</div>
@@ -465,13 +488,20 @@ rsBox.addEventListener("scroll",checkEnd);
 $("#ropen").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();openRules()});
 ag.addEventListener("click",e=>{
   if(e.target.closest("#ropen"))return;
-  if(!rulesRead){e.preventDefault();openRules()}
+  if(e.target.id!=="kabul")return;
+  /* Brauzer tick vəziyyətini klikdən əvvəl dəyişir: checked=true "qoymaq istəyir" deməkdir */
+  if(!rulesRead){e.preventDefault();openRules();return}
+  if(e.target.checked){e.preventDefault();wm.classList.add("show")}
 });
 $("#kabul").addEventListener("change",()=>check("kabul"));
 $("#rclose").addEventListener("click",()=>rm.classList.remove("show"));
-racc.addEventListener("click",()=>{if(!rulesRead)return;$("#kabul").checked=true;check("kabul");rm.classList.remove("show")});
+const wm=$("#wmodal");
+racc.addEventListener("click",()=>{if(!rulesRead)return;wm.classList.add("show")});
+$("#wback").addEventListener("click",()=>wm.classList.remove("show"));
+$("#wok").addEventListener("click",()=>{$("#kabul").checked=true;check("kabul");wm.classList.remove("show");rm.classList.remove("show")});
+wm.addEventListener("click",e=>{if(e.target.id==="wmodal")wm.classList.remove("show")});
 rm.addEventListener("click",e=>{if(e.target.id==="rmodal")rm.classList.remove("show")});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")rm.classList.remove("show")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(wm.classList.contains("show"))wm.classList.remove("show");else rm.classList.remove("show")}});
 
 /* Yaxınlaşdırma və uzaqlaşdırmanın bağlanması */
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
