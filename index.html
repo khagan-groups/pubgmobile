@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Khagan Groups</title>
+<title>Khagan Groups | PUBG Mobile İcması</title>
 <link rel="icon" type="image/png" href="logoo.png">
 <link rel="apple-touch-icon" href="logoo.png">
 <style>
@@ -393,14 +393,31 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 /* ---------- Arxa fon hissəcikləri ---------- */
 (function(){
   const c=$("#fx"),x=c.getContext("2d");let W,H,P=[];
-  function size(){W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(70,Math.floor(W/16))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,vx:(Math.random()-.5)*.3,vy:-Math.random()*.45-.1,a:Math.random()*.5+.2}))}
-  size();addEventListener("resize",size);
-  (function loop(){
-    x.clearRect(0,0,W,H);
-    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}if(p.x<0)p.x=W;if(p.x>W)p.x=0;
-      x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle="rgba(250,204,21,"+p.a+")";x.shadowBlur=8;x.shadowColor="#FACC15";x.fill()});
+  /* Telefonda 30 kadr/san ilə çəkilir, sürət eyni qalır (hərəkət vaxta görə hesablanır) */
+  const gap=(matchMedia("(pointer:coarse)").matches||innerWidth<900)?1000/30:0;
+  /* Parıltı hər kadrda shadowBlur ilə yox, bir dəfə hazırlanmış şəkillə çəkilir */
+  const spr=document.createElement("canvas");spr.width=spr.height=32;
+  const sx=spr.getContext("2d"),g=sx.createRadialGradient(16,16,0,16,16,16);
+  g.addColorStop(0,"rgba(250,204,21,.85)");g.addColorStop(.3,"rgba(250,204,21,.3)");g.addColorStop(1,"rgba(250,204,21,0)");
+  sx.fillStyle=g;sx.fillRect(0,0,32,32);
+  function init(){W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(70,Math.floor(W/16))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,vx:(Math.random()-.5)*.3,vy:-Math.random()*.45-.1,a:Math.random()*.5+.2}))}
+  init();
+  /* Telefonda sürüşdürəndə ünvan sətri gizlənib-çıxanda yalnız hündürlük dəyişir: bunu nəzərə almırıq (donmanın əsas səbəbi bu idi) */
+  let lw=innerWidth,tm;
+  addEventListener("resize",()=>{clearTimeout(tm);tm=setTimeout(()=>{if(innerWidth!==lw){lw=innerWidth;init()}},200)});
+  let last=performance.now();
+  (function loop(t){
     requestAnimationFrame(loop);
-  })();
+    if(document.hidden){last=t;return}
+    if(gap&&t-last<gap)return;
+    const f=Math.min(3,(t-last)/16.667);last=t;
+    x.clearRect(0,0,W,H);
+    P.forEach(p=>{p.x+=p.vx*f;p.y+=p.vy*f;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      x.globalAlpha=p.a;
+      x.drawImage(spr,p.x-10,p.y-10,20,20);
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle="#FACC15";x.fill()});
+    x.globalAlpha=1;
+  })(last);
 })();
 
 /* ---------- Yoxlama qaydaları ---------- */
@@ -535,7 +552,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(wm.classList.con
 
 /* Yaxınlaşdırma və uzaqlaşdırmanın bağlanması */
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
-document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 document.addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["+","-","=","_","0"].includes(e.key))e.preventDefault()});
 
