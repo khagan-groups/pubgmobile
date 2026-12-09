@@ -362,15 +362,6 @@ const WORKER_URL = "https://khagangroups.khagan-groups.workers.dev";
   </div>
 </div>
 
-<div class="md" id="igmodal">
-  <div class="card mb" role="alertdialog" aria-labelledby="igt">
-    <div class="ck w">i</div>
-    <h3 id="igt">Tezliklə!</h3>
-    <p>Instagram səhifəmiz hazırlanır və tezliklə istifadəyə veriləcək. Hələlik bizimlə WhatsApp və ya Telegram vasitəsilə əlaqə saxlaya bilərsiniz.</p>
-    <button class="btn" id="igok" type="button">Oldu</button>
-  </div>
-</div>
-
 <div class="md" id="modal">
   <div class="card mb">
     <div class="ck">✓</div>
@@ -555,12 +546,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(wm.classList.con
 document.addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["+","-","=","_","0"].includes(e.key))e.preventDefault()});
 
-/* ---------- Instagram bildirişi ---------- */
-const igm=$("#igmodal");
-$("#igbtn").addEventListener("click",()=>igm.classList.add("show"));
-$("#igok").addEventListener("click",()=>igm.classList.remove("show"));
-igm.addEventListener("click",e=>{if(e.target.id==="igmodal")igm.classList.remove("show")});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")igm.classList.remove("show")});
+/* ---------- Instagram ---------- */
+$("#igbtn").addEventListener("click",()=>window.open("https://www.instagram.com/khagan.espor?dmpr=NGw5eXEzdnpjM2Vt","_blank","noopener"));
 
 /* ---------- Sağ klik və uzun basma menyusunun bağlanması ---------- */
 /* Yazı sahələrində (input, textarea) menyu qalır ki, istifadəçi yapışdıra bilsin */
